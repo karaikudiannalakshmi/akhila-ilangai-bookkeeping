@@ -17,6 +17,22 @@ whichever language you typed it; only the app's own labels, buttons, and message
 Add new terms in `src/i18n/translations.js` if you introduce new heads/branches you'd like labeled
 bilingually elsewhere in the app.
 
+## Asset Register bulk upload
+Under Asset Register, click **Download Template** for a blank Excel file with the exact columns
+expected (Item Name, Category, Branch, Quantity, Date Acquired, Notes) plus reference sheets
+listing valid Category and Branch values. Fill it in and click **Choose Excel File** to upload —
+the app shows a preview of what will be imported and what's being skipped (with a reason, e.g. an
+unrecognized branch name) before anything is written, so nothing gets added silently.
+
+## Trial Balance
+A separate **Trial Balance** tab (distinct from the Income & Expenditure Account, which only
+covers day-to-day Revenue items) lists every head's period activity — Income, Expenses, Assets
+(Capital), and Liabilities — in one Debit/Credit statement, ordered the same way as the chart of
+accounts. Filterable by branch and period. Note: since this app uses simplified cash-book
+bookkeeping rather than full double-entry accrual accounting, Total Debit and Total Credit are not
+expected to always match exactly — the Balance Sheet is where Assets vs Funds+Liabilities are
+reconciled with a difference check.
+
 ## Segments (event/project-wise accounting)
 Any entry can optionally be tagged with a **Segment** — Kamban Vizha, Isai Vizha, Natiya Vizha,
 Kilinochchi Building, Kilinochchi Arasneri Padasalai, Kilinochchi Uyarvom, Murugandy Land, or any
