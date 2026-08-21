@@ -17,6 +17,28 @@ whichever language you typed it; only the app's own labels, buttons, and message
 Add new terms in `src/i18n/translations.js` if you introduce new heads/branches you'd like labeled
 bilingually elsewhere in the app.
 
+## Segments (event/project-wise accounting)
+Any entry can optionally be tagged with a **Segment** — Kamban Vizha, Isai Vizha, Natiya Vizha,
+Kilinochchi Building, Kilinochchi Arasneri Padasalai, Kilinochchi Uyarvom, Murugandy Land, or any
+others you add under Admin. Entries with no segment fall under "General." The **Segment Report**
+tab shows every segment's income and expenditure side by side, with a consolidated Total column —
+the same separate-and-consolidated pattern as the branch-wise Income & Expenditure Account.
+
+## Fund Transfers
+Use **Contra / Fund Transfer** (in Cash Book or Bank Book) → **Branch / Segment Transfer** when
+money moves from the main account into a branch or segment (e.g. funding sent for a festival, or
+to the Kilinochchi building project). This is not income or expense for either side — it only
+reassigns funds between branches, and does not touch Cash Book / Bank Book totals since the money
+never leaves the organization. It still shows in both books (for editing/deleting) and in All
+Entries for a full audit trail, and correctly moves the amount between branches' fund balances on
+the Dashboard and Balance Sheet.
+
+## Asset Register
+Separate from the financial Fixed Assets register, **Asset Register** is a physical inventory of
+what the trust owns and where: Wooden Furniture, Electrical/Electronic, Vessels & Utensils,
+Jewelry, Leased Land, Buildings, and Other — each tagged to a branch/location, with quantity, date
+acquired, and notes. Filter by branch or category.
+
 ## Financial Year & period selection
 The trust's financial year runs **1 April to 31 March**. Every report — Cash Book, Bank Book,
 All Entries, Ledgers, Trial Balance, Balance Sheet, Fixed Assets, Expenditure Analysis — has a

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useCollection } from '../hooks/useCollection'
 import { cashDelta, bankDelta } from '../utils/cashBank'
-import { resolveBranchId, findRecordForBranch } from '../utils/branch'
+import { resolveBranchId, findRecordForBranch, branchFundDelta } from '../utils/branch'
 import PeriodFilter from './PeriodFilter'
 import { resolvePeriod, defaultPeriodValue } from '../utils/financialYear'
 import { useLanguage } from '../i18n/LanguageContext'
@@ -19,9 +19,8 @@ function snapshotAsOf(vouchers, openingBalances, openingAssets, opening, branche
   const branchRows = branches.map((b) => {
     const openingRec = findRecordForBranch(openingBalances, b.id)
     const opBal = openingRec?.amount || 0
-    const income = upToDate.filter((v) => resolveBranchId(v) === b.id && v.type === 'Income').reduce((s, v) => s + v.amount, 0)
-    const expense = upToDate.filter((v) => resolveBranchId(v) === b.id && v.type === 'Expense').reduce((s, v) => s + v.amount, 0)
-    return { ...b, balance: opBal + income - expense }
+    const net = upToDate.reduce((s, v) => s + branchFundDelta(v, b.id), 0)
+    return { ...b, balance: opBal + net }
   })
   const totalFunds = branchRows.reduce((s, b) => s + b.balance, 0)
   const totalAssets = cashBalance + bankBalance + fixedAssetsTotal

@@ -21,7 +21,7 @@ function classifyHead(h) {
   return 'Expenses'
 }
 
-export default function VoucherFormModal({ mode, voucher, allowedModes, heads, properties, branches, onClose }) {
+export default function VoucherFormModal({ mode, voucher, allowedModes, heads, properties, branches, segments, onClose }) {
   const { t, lang } = useLanguage()
   const isEdit = mode === 'edit'
   const initialHead = heads.find((h) => h.id === voucher?.headId)
@@ -31,6 +31,7 @@ export default function VoucherFormModal({ mode, voucher, allowedModes, heads, p
     classification: initialHead ? classifyHead(initialHead) : 'Income',
     headId: voucher?.headId || '',
     branchId: voucher?.branchId || '',
+    segmentId: voucher?.segmentId || '',
     propertyId: voucher?.propertyId || '',
     amount: voucher?.amount || '',
     paymentMode: voucher?.paymentMode || allowedModes[0],
@@ -51,6 +52,7 @@ export default function VoucherFormModal({ mode, voucher, allowedModes, heads, p
     setSaving(true)
     const head = heads.find((h) => h.id === form.headId)
     const branch = branches.find((b) => b.id === form.branchId)
+    const segment = segments.find((s) => s.id === form.segmentId)
     const payload = {
       date: form.date,
       type: head.type, // cash-flow direction always comes from the head itself
@@ -59,6 +61,8 @@ export default function VoucherFormModal({ mode, voucher, allowedModes, heads, p
       category: head.category,
       branchId: form.branchId,
       branchName: branch?.name || '',
+      segmentId: form.segmentId || null,
+      segmentName: segment?.name || null,
       propertyId: isRentHead ? form.propertyId : null,
       amount: Number(form.amount),
       paymentMode: form.paymentMode,
@@ -116,6 +120,14 @@ export default function VoucherFormModal({ mode, voucher, allowedModes, heads, p
               {t('noHeadsForClassification').replace('{classification}', t(form.classification.toLowerCase()).toLowerCase())}
             </p>
           )}
+
+          <label>{t('segment')} <span style={{ fontWeight: 400, color: '#6b6258' }}>({t('optional')})</span></label>
+          <select value={form.segmentId} onChange={(e) => setForm({ ...form, segmentId: e.target.value })}>
+            <option value="">{t('generalNoSegment')}</option>
+            {segments.filter((s) => s.active !== false).map((s) => (
+              <option key={s.id} value={s.id}>{s.name}</option>
+            ))}
+          </select>
 
           {isRentHead && (
             <>

@@ -3,7 +3,7 @@ import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'rec
 import { useCollection } from '../hooks/useCollection'
 import { cashDelta, bankDelta } from '../utils/cashBank'
 import { currentFY } from '../utils/financialYear'
-import { resolveBranchId, findRecordForBranch } from '../utils/branch'
+import { resolveBranchId, findRecordForBranch, branchFundDelta } from '../utils/branch'
 import { useLanguage } from '../i18n/LanguageContext'
 
 export default function Dashboard() {
@@ -33,9 +33,8 @@ export default function Dashboard() {
     return branches.map((b) => {
       const openingRec = findRecordForBranch(openingBalances, b.id)
       const opening = openingRec?.amount || 0
-      const income = vouchers.filter((v) => resolveBranchId(v) === b.id && v.type === 'Income').reduce((s, v) => s + v.amount, 0)
-      const expense = vouchers.filter((v) => resolveBranchId(v) === b.id && v.type === 'Expense').reduce((s, v) => s + v.amount, 0)
-      return { ...b, balance: opening + income - expense }
+      const net = vouchers.reduce((s, v) => s + branchFundDelta(v, b.id), 0)
+      return { ...b, balance: opening + net }
     })
   }, [vouchers, openingBalances, branches])
 

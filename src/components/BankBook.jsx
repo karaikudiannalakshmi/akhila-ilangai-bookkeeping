@@ -18,6 +18,7 @@ export default function BankBook() {
   const { data: heads } = useCollection('coa')
   const { data: properties } = useCollection('properties')
   const { data: branches } = useCollection('branches')
+  const { data: segments } = useCollection('segments')
   const openingRecord = openingCashBankData.find((d) => d.id === 'main')
   const baseOpeningBank = openingRecord?.bank || 0
   const baseOpeningDate = openingRecord?.asOfDate || ''
@@ -61,6 +62,9 @@ export default function BankBook() {
 
   const particulars = (v) => {
     if (v.type === 'Contra') {
+      if (v.contraKind === 'FundTransfer') {
+        return `${t('fundTransfer')}: ${v.fromBranchName} → ${v.toBranchName}${v.segmentName ? ` (${v.segmentName})` : ''}`
+      }
       return v.contraDirection === 'CashToBank' ? t('contraDepositedCash') : t('contraWithdrawnCash')
     }
     return v.headName + (v.narration ? ` — ${v.narration}` : '')
@@ -125,6 +129,7 @@ export default function BankBook() {
           heads={heads}
           properties={properties}
           branches={branches}
+          segments={segments}
           onClose={() => setShowAdd(false)}
         />
       )}
@@ -136,14 +141,15 @@ export default function BankBook() {
           heads={heads}
           properties={properties}
           branches={branches}
+          segments={segments}
           onClose={() => setEditing(null)}
         />
       )}
       {showContra && (
-        <ContraFormModal mode="add" branches={branches} onClose={() => setShowContra(false)} />
+        <ContraFormModal mode="add" branches={branches} segments={segments} onClose={() => setShowContra(false)} />
       )}
       {editingContra && (
-        <ContraFormModal mode="edit" voucher={editingContra} branches={branches} onClose={() => setEditingContra(null)} />
+        <ContraFormModal mode="edit" voucher={editingContra} branches={branches} segments={segments} onClose={() => setEditingContra(null)} />
       )}
     </div>
   )

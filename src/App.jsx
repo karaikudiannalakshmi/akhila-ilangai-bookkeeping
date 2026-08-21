@@ -7,10 +7,12 @@ import CashBook from './components/CashBook'
 import BankBook from './components/BankBook'
 import GeneralLedger from './components/GeneralLedger'
 import TrialBalance from './components/TrialBalance'
+import SegmentReport from './components/SegmentReport'
 import BalanceSheet from './components/BalanceSheet'
 import ExpenditureAnalysis from './components/ExpenditureAnalysis'
 import RentCollection from './components/RentCollection'
 import FixedAssets from './components/FixedAssets'
+import AssetRegister from './components/AssetRegister'
 import Admin from './components/Admin'
 import OpeningBalances from './components/OpeningBalances'
 import { useLanguage } from './i18n/LanguageContext'
@@ -22,10 +24,12 @@ const TAB_IDS = [
   ['ledger', 'tab_ledger'],
   ['genledger', 'tab_genledger'],
   ['trial', 'tab_trial'],
+  ['segmentreport', 'tab_segmentreport'],
   ['balancesheet', 'tab_balancesheet'],
   ['analysis', 'tab_analysis'],
   ['rent', 'tab_rent'],
   ['assets', 'tab_assets'],
+  ['assetregister', 'tab_assetregister'],
   ['opening', 'tab_opening'],
   ['admin', 'tab_admin'],
 ]
@@ -85,10 +89,12 @@ export default function App() {
         {tab === 'ledger' && <Ledger />}
         {tab === 'genledger' && <GeneralLedger />}
         {tab === 'trial' && <TrialBalance />}
+        {tab === 'segmentreport' && <SegmentReport />}
         {tab === 'balancesheet' && <BalanceSheet />}
         {tab === 'analysis' && <ExpenditureAnalysis />}
         {tab === 'rent' && <RentCollection />}
         {tab === 'assets' && <FixedAssets />}
+        {tab === 'assetregister' && <AssetRegister />}
         {tab === 'opening' && <OpeningBalances />}
         {tab === 'admin' && <Admin />}
       </div>

@@ -55,3 +55,20 @@ export function findRecordForBranch(records, branchId) {
   if (exact) return exact
   return records.find((r) => resolveBranchId(r) === branchId)
 }
+
+// How a single voucher affects a given branch's fund balance:
+// - normal Income/Expense: +amount / -amount if it belongs to this branch
+// - FundTransfer contra: -amount if this branch is the source, +amount if
+//   this branch is the destination
+// - CashBank contra: no effect on fund balances (it's just cash <-> bank)
+export function branchFundDelta(v, branchId) {
+  if (v.type === 'Contra') {
+    if (v.contraKind === 'FundTransfer') {
+      if (v.fromBranchId === branchId) return -v.amount
+      if (v.toBranchId === branchId) return v.amount
+    }
+    return 0
+  }
+  if (resolveBranchId(v) !== branchId) return 0
+  return v.type === 'Income' ? v.amount : -v.amount
+}

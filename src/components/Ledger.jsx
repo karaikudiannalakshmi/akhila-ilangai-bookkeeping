@@ -31,6 +31,9 @@ export default function Ledger() {
 
   const particulars = (v) => {
     if (v.type === 'Contra') {
+      if (v.contraKind === 'FundTransfer') {
+        return `${t('fundTransfer')}: ${v.fromBranchName} → ${v.toBranchName}${v.segmentName ? ` (${v.segmentName})` : ''}`
+      }
       return v.contraDirection === 'CashToBank' ? t('contraDepositedBank') : t('contraWithdrawnBank')
     }
     return v.headName
