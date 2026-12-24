@@ -8,7 +8,6 @@ import BankBook from './components/BankBook'
 import GeneralLedger from './components/GeneralLedger'
 import TrialBalance from './components/TrialBalance'
 import TrialBalanceReport from './components/TrialBalanceReport'
-import SegmentReport from './components/SegmentReport'
 import BalanceSheet from './components/BalanceSheet'
 import ExpenditureAnalysis from './components/ExpenditureAnalysis'
 import RentCollection from './components/RentCollection'
@@ -26,7 +25,6 @@ const TAB_IDS = [
   ['genledger', 'tab_genledger'],
   ['trial', 'tab_trial'],
   ['trialbalancefull', 'tab_trialbalancefull'],
-  ['segmentreport', 'tab_segmentreport'],
   ['balancesheet', 'tab_balancesheet'],
   ['analysis', 'tab_analysis'],
   ['rent', 'tab_rent'],
@@ -92,7 +90,6 @@ export default function App() {
         {tab === 'genledger' && <GeneralLedger />}
         {tab === 'trial' && <TrialBalance />}
         {tab === 'trialbalancefull' && <TrialBalanceReport />}
-        {tab === 'segmentreport' && <SegmentReport />}
         {tab === 'balancesheet' && <BalanceSheet />}
         {tab === 'analysis' && <ExpenditureAnalysis />}
         {tab === 'rent' && <RentCollection />}

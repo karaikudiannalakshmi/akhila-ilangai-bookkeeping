@@ -4,7 +4,6 @@ import { db } from '../firebase'
 import { useCollection } from '../hooks/useCollection'
 import { DEFAULT_HEADS } from '../constants/chartOfAccounts'
 import { BRANCH_SEED } from '../utils/branch'
-import { SEGMENT_SEED } from '../constants/segments'
 import { sortHeads } from '../utils/headSort'
 import { useLanguage } from '../i18n/LanguageContext'
 
@@ -13,15 +12,12 @@ export default function Admin() {
   const { data: heads } = useCollection('coa')
   const { data: properties } = useCollection('properties')
   const { data: branches } = useCollection('branches')
-  const { data: segments } = useCollection('segments')
 
   const [newHead, setNewHead] = useState({ name: '', type: 'Expense', category: 'Revenue' })
   const [newProperty, setNewProperty] = useState({ name: '', address: '', tenantName: '', tenantContact: '', monthlyRent: '' })
   const [newBranch, setNewBranch] = useState('')
-  const [newSegment, setNewSegment] = useState('')
   const [seeding, setSeeding] = useState(false)
   const [seedingBranches, setSeedingBranches] = useState(false)
-  const [seedingSegments, setSeedingSegments] = useState(false)
   const [msg, setMsg] = useState('')
 
   // Inline edit state
@@ -31,42 +27,6 @@ export default function Admin() {
   const [editPropertyForm, setEditPropertyForm] = useState({})
   const [editingBranchId, setEditingBranchId] = useState(null)
   const [editBranchName, setEditBranchName] = useState('')
-  const [editingSegmentId, setEditingSegmentId] = useState(null)
-  const [editSegmentName, setEditSegmentName] = useState('')
-
-  const seedSegments = async () => {
-    setSeedingSegments(true)
-    for (const s of SEGMENT_SEED) {
-      await addDoc(collection(db, 'segments'), { name: s.name, active: true })
-    }
-    setSeedingSegments(false)
-  }
-
-  const addSegment = async (e) => {
-    e.preventDefault()
-    if (!newSegment.trim()) return
-    await addDoc(collection(db, 'segments'), { name: newSegment.trim(), active: true })
-    setNewSegment('')
-  }
-
-  const toggleSegment = async (s) => {
-    await updateDoc(doc(db, 'segments', s.id), { active: !s.active })
-  }
-
-  const deleteSegment = async (id) => {
-    if (confirm(t('confirmDeleteSegment'))) await deleteDoc(doc(db, 'segments', id))
-  }
-
-  const startEditSegment = (s) => {
-    setEditingSegmentId(s.id)
-    setEditSegmentName(s.name)
-  }
-
-  const saveSegment = async (id) => {
-    if (!editSegmentName.trim()) return
-    await updateDoc(doc(db, 'segments', id), { name: editSegmentName.trim() })
-    setEditingSegmentId(null)
-  }
 
   const seedBranches = async () => {
     setSeedingBranches(true)
@@ -218,56 +178,6 @@ export default function Admin() {
                       <button className="secondary small-btn" onClick={() => startEditBranch(b)}>{t('edit')}</button>{' '}
                       <button className="secondary small-btn" onClick={() => toggleBranch(b)}>{b.active === false ? t('enable') : t('disable')}</button>{' '}
                       <button className="secondary small-btn" onClick={() => deleteBranch(b.id)}>{t('delete')}</button>
-                    </td>
-                  </>
-                )}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      {segments.length === 0 && (
-        <div className="card">
-          <h2>{t('getStartedSegments')}</h2>
-          <p style={{ fontSize: '0.85rem' }}>{t('loadDefaultSegmentsNote')}</p>
-          <button className="primary" onClick={seedSegments} disabled={seedingSegments}>
-            {seedingSegments ? t('loadingEllipsis') : t('loadDefaultSegmentsBtn').replace('{count}', SEGMENT_SEED.length)}
-          </button>
-        </div>
-      )}
-
-      <div className="card">
-        <h2>{t('addSegmentTitle')}</h2>
-        <form onSubmit={addSegment}>
-          <label>{t('segmentName')}</label>
-          <input value={newSegment} onChange={(e) => setNewSegment(e.target.value)} placeholder="e.g. Kamban Vizha" />
-          <button className="primary" type="submit">{t('addSegmentBtn')}</button>
-        </form>
-      </div>
-
-      <div className="card">
-        <h2>{t('segmentsTitle')} ({segments.length})</h2>
-        <table>
-          <thead><tr><th>{t('name')}</th><th></th></tr></thead>
-          <tbody>
-            {segments.map((s) => (
-              <tr key={s.id} style={{ opacity: s.active === false ? 0.4 : 1 }}>
-                {editingSegmentId === s.id ? (
-                  <>
-                    <td><input value={editSegmentName} onChange={(e) => setEditSegmentName(e.target.value)} /></td>
-                    <td>
-                      <button className="secondary small-btn" onClick={() => saveSegment(s.id)}>{t('save')}</button>{' '}
-                      <button className="secondary small-btn" onClick={() => setEditingSegmentId(null)}>{t('cancel')}</button>
-                    </td>
-                  </>
-                ) : (
-                  <>
-                    <td>{s.name}</td>
-                    <td>
-                      <button className="secondary small-btn" onClick={() => startEditSegment(s)}>{t('edit')}</button>{' '}
-                      <button className="secondary small-btn" onClick={() => toggleSegment(s)}>{s.active === false ? t('enable') : t('disable')}</button>{' '}
-                      <button className="secondary small-btn" onClick={() => deleteSegment(s.id)}>{t('delete')}</button>
                     </td>
                   </>
                 )}

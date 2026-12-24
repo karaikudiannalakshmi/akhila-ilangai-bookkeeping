@@ -5,7 +5,7 @@ import { useLanguage } from '../i18n/LanguageContext'
 
 const todayStr = () => new Date().toISOString().slice(0, 10)
 
-export default function ContraFormModal({ mode, voucher, branches, segments, onClose }) {
+export default function ContraFormModal({ mode, voucher, branches, onClose }) {
   const { t } = useLanguage()
   const isEdit = mode === 'edit'
   const initialKind = voucher?.contraKind || 'CashBank'
@@ -18,7 +18,6 @@ export default function ContraFormModal({ mode, voucher, branches, segments, onC
     branchId: voucher?.branchId || '',
     fromBranchId: voucher?.fromBranchId || '',
     toBranchId: voucher?.toBranchId || '',
-    segmentId: voucher?.segmentId || '',
     narration: voucher?.narration || '',
   })
   const [saving, setSaving] = useState(false)
@@ -56,7 +55,6 @@ export default function ContraFormModal({ mode, voucher, branches, segments, onC
       setSaving(true)
       const fromBranch = branches.find((b) => b.id === form.fromBranchId)
       const toBranch = branches.find((b) => b.id === form.toBranchId)
-      const segment = segments.find((s) => s.id === form.segmentId)
       const payload = {
         type: 'Contra',
         contraKind: 'FundTransfer',
@@ -66,8 +64,6 @@ export default function ContraFormModal({ mode, voucher, branches, segments, onC
         fromBranchName: fromBranch?.name || '',
         toBranchId: form.toBranchId,
         toBranchName: toBranch?.name || '',
-        segmentId: form.segmentId || null,
-        segmentName: segment?.name || null,
         narration: form.narration,
       }
       if (isEdit) {
@@ -153,17 +149,7 @@ export default function ContraFormModal({ mode, voucher, branches, segments, onC
                 ))}
               </select>
             </>
-          ) : (
-            <>
-              <label>{t('segment')} <span style={{ fontWeight: 400, color: '#6b6258' }}>({t('optional')})</span></label>
-              <select value={form.segmentId} onChange={(e) => setForm({ ...form, segmentId: e.target.value })}>
-                <option value="">{t('generalNoSegment')}</option>
-                {segments.filter((s) => s.active !== false).map((s) => (
-                  <option key={s.id} value={s.id}>{s.name}</option>
-                ))}
-              </select>
-            </>
-          )}
+          ) : null}
 
           <label>{t('narration')}</label>
           <textarea rows="2" value={form.narration} onChange={(e) => setForm({ ...form, narration: e.target.value })} />

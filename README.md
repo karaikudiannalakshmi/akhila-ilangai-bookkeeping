@@ -33,17 +33,10 @@ bookkeeping rather than full double-entry accrual accounting, Total Debit and To
 expected to always match exactly — the Balance Sheet is where Assets vs Funds+Liabilities are
 reconciled with a difference check.
 
-## Segments (event/project-wise accounting)
-Any entry can optionally be tagged with a **Segment** — Kamban Vizha, Isai Vizha, Natiya Vizha,
-Kilinochchi Building, Kilinochchi Arasneri Padasalai, Kilinochchi Uyarvom, Murugandy Land, or any
-others you add under Admin. Entries with no segment fall under "General." The **Segment Report**
-tab shows every segment's income and expenditure side by side, with a consolidated Total column —
-the same separate-and-consolidated pattern as the branch-wise Income & Expenditure Account.
-
 ## Fund Transfers
-Use **Contra / Fund Transfer** (in Cash Book or Bank Book) → **Branch / Segment Transfer** when
-money moves from the main account into a branch or segment (e.g. funding sent for a festival, or
-to the Kilinochchi building project). This is not income or expense for either side — it only
+Use **Contra / Fund Transfer** (in Cash Book or Bank Book) → **Branch Transfer** when
+money moves from the main account into a branch (e.g. funding sent to Jaffna or
+the Kilinochchi Training Centre). This is not income or expense for either side — it only
 reassigns funds between branches, and does not touch Cash Book / Bank Book totals since the money
 never leaves the organization. It still shows in both books (for editing/deleting) and in All
 Entries for a full audit trail, and correctly moves the amount between branches' fund balances on

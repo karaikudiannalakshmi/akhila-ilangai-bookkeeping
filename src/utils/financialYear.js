@@ -36,7 +36,10 @@ export function listFinancialYears(vouchers, openingDate) {
 
   const years = dates.map((d) => fyForDate(d).start.slice(0, 4)).map(Number)
   const minYear = Math.min(...years)
-  const maxYear = Math.max(...years, Number(currentFY().start.slice(0, 4)))
+  // Always offer upcoming years too (current FY + 10), so a new year is
+  // selectable the moment it begins, with no code change needed.
+  const FUTURE_YEARS = 10
+  const maxYear = Math.max(...years, Number(currentFY().start.slice(0, 4)) + FUTURE_YEARS)
 
   const list = []
   for (let y = maxYear; y >= minYear; y--) {
